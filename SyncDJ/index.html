@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Sync DJ — Privacy Policy</title>
 <style>
   :root {
@@ -284,10 +285,10 @@
   <header class="nameplate">
     <div class="eyebrow"><span class="disc"></span> Sync DJ · Privacy Policy</div>
     <h1>Privacy Policy</h1>
-    <p class="dek">Sync DJ plays audio in sync across devices. It doesn't have a server, doesn't collect data, and doesn't track you — and that shapes everything below.</p>
+    <p class="dek">Sync DJ plays audio in sync across phones. It has no account or backend server, doesn't send your data to us, and doesn't track you. It uses the microphone only when you choose to measure a speaker, and that audio is processed on-device without being saved or uploaded.</p>
     <div class="meta-row">
-      <span><b>Effective</b> September 11, 2026</span>
-      <span><b>Applies to</b> Sync DJ for iOS</span>
+      <span><b>Effective</b> December 31, 2026</span>
+      <span><b>Applies to</b> Sync DJ for iOS and Android</span>
       <span><b>Accounts required</b> none</span>
     </div>
   </header>
@@ -295,7 +296,7 @@
   <div class="specsheet">
     <div class="specsheet-head">
       <h2>Data Collection Summary</h2>
-      <div class="verdict">no personal data collected</div>
+      <div class="verdict">no data sent to us</div>
     </div>
 
     <div class="spec-row">
@@ -303,15 +304,19 @@
       <div class="value none">NOT COLLECTED</div>
     </div>
     <div class="spec-row">
-      <div><div class="label">Usage analytics &amp; tracking</div><div class="note">No analytics SDKs, no crash reporters, no ad networks.</div></div>
+      <div><div class="label">Usage analytics &amp; tracking</div><div class="note">No analytics SDKs, no crash-reporting SDKs, no ad networks.</div></div>
       <div class="value none">NOT COLLECTED</div>
     </div>
     <div class="spec-row">
-      <div><div class="label">Network activity</div><div class="note">One optional NTP time-check to <code>time.apple.com</code> (a single UDP packet containing no user data). Can be toggled off.</div></div>
+      <div><div class="label">Network activity</div><div class="note">NTP clock checks to <code>time.apple.com</code>: small timestamp packets with no account, file, or microphone data. On by default and can be switched off.</div></div>
       <div class="value local">NTP ONLY</div>
     </div>
     <div class="spec-row">
-      <div><div class="label">Microphone &amp; camera</div><div class="note">Not accessed, not requested.</div></div>
+      <div><div class="label">Microphone</div><div class="note">Optional, and only while Speaker Sync measures a speaker. Audio is processed on-device for timing, never saved as a recording or uploaded. Camera is not used.</div></div>
+      <div class="value local">ON-DEVICE ONLY</div>
+    </div>
+    <div class="spec-row">
+      <div><div class="label">Camera</div><div class="note">Not requested, not accessed.</div></div>
       <div class="value none">NOT USED</div>
     </div>
     <div class="spec-row">
@@ -319,11 +324,11 @@
       <div class="value none">NOT USED</div>
     </div>
     <div class="spec-row">
-      <div><div class="label">Settings &amp; preferences</div><div class="note">Start time, file name, NTP clock offset, and your chosen color theme. Saved in on-device settings storage (iOS <code>UserDefaults</code>). Never transmitted anywhere.</div></div>
+      <div><div class="label">Settings &amp; calibration data</div><div class="note">Drop time, selected file details, clock state, theme, speaker identifiers, and timing/calibration readings. Stored on this device and never sent to us.</div></div>
       <div class="value local">ON-DEVICE ONLY</div>
     </div>
     <div class="spec-row">
-      <div><div class="label">Your audio file</div><div class="note">Accessed locally to play it. The file itself is never read into Sync DJ's storage, copied, or uploaded.</div></div>
+      <div><div class="label">Your audio file &amp; working copies</div><div class="note">Played on-device. Android may keep an app-private working copy to stay in sync; the original is untouched. Never uploaded.</div></div>
       <div class="value local">ON-DEVICE ONLY</div>
     </div>
   </div>
@@ -331,41 +336,69 @@
   <section class="doc">
     <h2>How syncing works without a server</h2>
     <p>Sync DJ keeps devices in time by agreeing on a shared start time, then having each device independently calculate its own playback position from the current time. There's no live connection between devices during playback — which also means there's nothing for Sync DJ to see, log, or relay.</p>
-    <p>To correct for differences between device clocks, Sync DJ can optionally query Apple's public NTP server (<code>time.apple.com</code>) to measure the offset between the device clock and network time. This is a single UDP packet containing only timestamp fields — no user data, device identifiers, or app information is included. The feature is on by default and can be toggled off in the Drop Time panel, in which case no network requests are made at all.</p>
+    <p>To correct for differences between phone clocks, Sync DJ exchanges small NTP timestamp packets with Apple's public time server (<code>time.apple.com</code>) over UDP. The packets contain clock timestamps; they do not contain your account details, file contents, microphone audio, or app usage. The feature is on by default and can be switched off in the Drop Time panel, after which Sync DJ makes no NTP requests.</p>
+    <p>As with any internet request, the time server necessarily sees the device's IP address and request timing. Sync DJ does not receive or keep that server-side information.</p>
+  </section>
+
+  <section class="doc">
+    <h2>Microphone and Speaker Sync</h2>
+    <p>Speaker Sync is an optional feature that compensates for delay between a phone's audio output and a speaker. Sync DJ opens the microphone only while a measurement you start is running — not during ordinary playback or in the background.</p>
+    <p>During a measurement, Sync DJ plays a short test sound and captures a few seconds of microphone input in memory. That audio may contain the test sound, the mix, and nearby voices or other room sounds. It is analyzed on-device only to estimate timing. It is not transcribed or used to identify people, saved as an audio recording, or uploaded. On Android, the app may also compare the captured sound with a short, locally decoded segment of the selected mix to separate speaker delay from the phone's microphone path.</p>
+    <p>When the measurement ends, the captured audio is discarded. Sync DJ keeps only the timing result needed to adjust playback, along with identifiers for the speaker or audio route it belongs to. You can deny or revoke microphone permission in system settings; the rest of Sync DJ continues to work without Speaker Sync. The camera is never requested or used.</p>
   </section>
 
   <section class="doc">
     <h2>What's stored, and where</h2>
-    <p>A handful of settings are saved to your device's local settings storage (iOS <code>UserDefaults</code>) so the app remembers your setup between launches:</p>
+    <p>Sync DJ stores setup and timing data locally so your session can survive a relaunch. This can include:</p>
     <ul>
-      <li>The scheduled start time you've set</li>
-      <li>The file name of your chosen audio track</li>
-      <li>The NTP clock offset and when it was last measured (so the correction survives an offline relaunch)</li>
-      <li>Whether internet time sync is enabled</li>
+      <li>The drop time, resolved start time, and whether a countdown is running</li>
+      <li>The name of the chosen audio file and the permission or bookmark needed to reopen it</li>
+      <li>Whether Internet time is enabled, the last measured clock offset, and when it was last checked</li>
       <li>Your chosen color theme</li>
+      <li>Speaker Sync results and state: timing corrections, speaker or output identifiers, audio-route and playback-latency measurements, and whether a speaker has been prompted or further prompts declined</li>
     </ul>
-    <p>Sync DJ also keeps a security-scoped bookmark — an iOS mechanism for remembering which file you picked — so it can reopen that file the next time you launch the app, without asking you to re-select it. This bookmark, like everything above, stays in your device's local storage. None of it is sent anywhere.</p>
+    <p>On iOS, this data lives in <code>UserDefaults</code> and the app's sandbox. Sync DJ keeps a security-scoped bookmark so it can reopen the file you picked without asking again. The original audio file stays where it is; Sync DJ does not copy it into app storage.</p>
+    <p>On Android, this data lives in app-private preferences, DataStore, and internal storage. Sync DJ keeps a persistent read permission for a locally picked file. A file from a cloud provider is copied into app-private storage so playback does not depend on the network, and an MP3 that needs more precise seeking may be remuxed into a local M4A copy. Sync DJ keeps one working copy at a time, never alters the original, and deletes the working copy when you pick another mix or clear or uninstall the app.</p>
+    <p>Speaker Sync stores timing results and metadata, never microphone audio. On iOS, these local settings may be included in your own iCloud or device backups if you enable backups. Android backup is disabled for Sync DJ's app data. We do not receive either.</p>
   </section>
 
   <section class="doc">
-    <h2>Background audio</h2>
-    <p>Sync DJ uses iOS's background audio capability so playback keeps running when your screen is locked or you switch apps — the same way any music app does. This permission is used solely for continuous playback and involves no data collection.</p>
+    <h2>Background playback and notifications</h2>
+    <p>On iOS, Sync DJ uses background audio so playback and countdowns keep running when your screen is locked or you switch apps. It is used solely for continuous playback and keeping the group's timing.</p>
+    <p>On Android, Sync DJ runs a foreground media service and shows a local status notification while playback or a countdown is active, so Android does not stop the session when the app is in the background. On Android 13 and later, the notification permission is used only for that status notification. Sync DJ sends no marketing or promotional notifications and does not request broad storage permissions; you choose the mix through the system file picker.</p>
+  </section>
+
+  <section class="doc">
+    <h2>Sharing and third-party services</h2>
+    <p>We do not sell, rent, trade, or share your data. Sync DJ has no analytics, advertising, or crash-reporting SDKs, and it has no server that receives your session, audio file, or microphone audio.</p>
+    <p>Some features rely on services provided by your phone's operating system. On iOS these include Files/iCloud and device backups; on Android they include the system file picker and any cloud provider you choose. If you choose a file from Google Drive, Dropbox, iCloud, or another provider, that provider handles access under its own privacy policy. Time checks are sent to Apple's public NTP server. These services are not used by Sync DJ for tracking or advertising.</p>
+  </section>
+
+  <section class="doc">
+    <h2>Your choices and deleting local data</h2>
+    <ul>
+      <li>Switch off Internet time in the Drop Time panel to stop NTP checks; Sync DJ then uses the phone's own clock.</li>
+      <li>Deny or revoke microphone permission in system settings. Speaker Sync will be unavailable, but synced playback still works.</li>
+      <li>Where offered, use Reset beside a speaker to forget that speaker's saved timing correction.</li>
+      <li>Clear the app's data or uninstall Sync DJ to remove its local settings, speaker readings, and any Android working copy. On iOS, removing the app removes its local data.</li>
+    </ul>
+    <p>There is no Sync DJ account or server-side copy of your data to delete. If you use iCloud or another backup service, copies in those backups are controlled by your backup settings and that provider.</p>
   </section>
 
   <section class="doc">
     <h2>Children's privacy</h2>
-    <p>Sync DJ is not directed at children and collects no personal information from anyone, regardless of age.</p>
+    <p>Sync DJ is not directed at children. Because it has no accounts and sends us no data, we do not knowingly collect personal information from children or anyone else through the app.</p>
   </section>
 
   <section class="doc">
     <h2>Changes to this policy</h2>
-    <p>If this policy ever changes, the effective date above will be updated. Given that Sync DJ collects nothing today, we don't expect much to change — but if the app's data practices ever do, this page will reflect it before that update ships.</p>
+    <p>If Sync DJ's data practices change, this policy will be updated before that change takes effect, and the effective date above will be revised. Material changes will also be reflected in the app's store listing.</p>
   </section>
 
   <hr class="rule">
 
   <footer>
-    <div class="contact">Questions about this policy? <a href="mailto:syncdj@gmail.com">syncdj@gmail.com</a></div>
+    <div class="contact">Questions about this policy? <a href="mailto:syncdj@garethmccall.com">syncdj@garethmccall.com</a></div>
     <div>Sync DJ is developed by Gareth McCall.</div>
   </footer>
 
